@@ -25,11 +25,15 @@
       </div>
     </header>
 
-    <section class="status" aria-live="polite">
-      <div id="statusIcon" class="status-icon">ℹ️</div>
+    <section class="hero" aria-live="polite">
+      <div class="badge"><span id="statusIcon" class="badge-icon" data-icon="info"></span></div>
+      <div class="eyebrow">Aktueller Status</div>
       <h1 id="statusLabel" class="status-label">Kein Status</h1>
-      <p id="bemerkung" class="note" hidden></p>
-      <div id="gespraech" class="talk" hidden>
+      <div id="bemerkung" class="glass note" hidden>
+        <span class="ico" data-icon="message"></span><span id="noteText"></span>
+      </div>
+      <div id="gespraech" class="glass talk" hidden>
+        <span class="ico" data-icon="calendar"></span>
         <span id="talkTag" class="talk-tag"></span>
         <span id="talkTime" class="talk-time"></span>
         <span id="talkTitle" class="talk-title"></span>
@@ -37,27 +41,30 @@
     </section>
 
     <footer class="bottom">
-      <div class="room">
-        <div class="room-head"><span class="room-lbl">Raum</span> <span id="raumnummer" class="room-no">–</span></div>
-        <div id="name" class="room-name"></div>
-        <div id="email" class="room-line"></div>
-        <div id="telefon" class="room-line"></div>
+      <div class="glass room">
+        <div class="room-head"><span class="eyebrow">Raum</span><span id="raumnummer" class="room-no">–</span></div>
+        <div id="nameRow" class="room-line strong"><span class="ico" data-icon="user"></span><span id="name"></span></div>
+        <div id="mailRow" class="room-line"><span class="ico" data-icon="mail"></span><span id="email"></span></div>
+        <div id="telRow" class="room-line"><span class="ico" data-icon="phone"></span><span id="telefon"></span></div>
       </div>
       <div class="codes">
         <div id="bookCard" class="card qr-card" hidden>
           <div id="qr" class="qr"></div>
-          <div class="card-cap">Termin buchen</div>
+          <div class="card-cap"><span class="ico" data-icon="calendar"></span>Termin buchen</div>
         </div>
         <div id="barCard" class="card bar-card" hidden>
           <div id="barcode" class="barcode"></div>
-          <div id="barNum" class="card-cap"></div>
+          <div class="card-cap"><span class="ico" data-icon="door"></span><span id="barNum"></span></div>
         </div>
       </div>
     </footer>
   </main>
 
-  <div id="callBanner" class="call-banner" hidden>🚪 Bitte reinkommen</div>
-  <button id="soundBtn" class="sound-btn" type="button">🔊 Ton aktivieren (einmal tippen)</button>
+  <div id="callBanner" class="call-banner" hidden>
+    <span class="call-icon" data-icon="megaphone"></span>
+    <span>Bitte reinkommen</span>
+  </div>
+  <button id="soundBtn" class="sound-btn" type="button"><span class="ico" data-icon="volume"></span>Ton aktivieren – einmal tippen</button>
   <div id="conn" class="conn" hidden>Keine Verbindung – letzter Stand wird angezeigt</div>
   <div id="demoTag" class="demo-tag" hidden>DEMO</div>
 

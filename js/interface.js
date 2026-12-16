@@ -3,6 +3,7 @@ import { MAIN, SUB, COLORS, DEFAULT_STATUS } from './status-data.js';
 import { barcodeSvg } from './code128.js';
 import { qrSvg } from './qr.js';
 import { unlock, announce } from './sound.js';
+import { icon, hydrateIcons } from './icons.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -76,6 +77,7 @@ if (configured) {
 
 /* ---------- Status ---------- */
 const colorOf = k => (COLORS[k] || COLORS.black).hex;
+const inkOf = k => (COLORS[k] || COLORS.black).ink;
 async function setStatus(s) {
   await safe($('statusMsg'), () => updateRoom({
     status: { id: s.id, icon: s.icon, label: s.label, color: s.color, since: Date.now() }
@@ -85,13 +87,16 @@ function tile(s, cls, big) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = cls;
-  b.style.setProperty('--tc', colorOf(s.color));
+  b.style.setProperty('--bg-c', colorOf(s.color));
+  b.style.setProperty('--ink-c', inkOf(s.color));
   b.dataset.id = s.id;
-  if (big) {
-    const i = document.createElement('span'); i.className = 'ti'; i.textContent = s.icon;
-    const l = document.createElement('span'); l.className = 'tl'; l.textContent = s.label;
-    b.append(i, l);
-  } else b.textContent = `${s.icon} ${s.label}`;
+  const badge = document.createElement('span');
+  badge.className = big ? 'tbadge' : 'cbadge';
+  badge.innerHTML = icon(s.icon);
+  const label = document.createElement('span');
+  label.className = big ? 'tl' : 'cl';
+  label.textContent = s.label;
+  b.append(badge, label);
   b.addEventListener('click', () => setStatus(s));
   return b;
 }
@@ -102,7 +107,10 @@ function buildStatusUi() {
   SUB.forEach(g => {
     const d = document.createElement('details');
     d.className = 'sub-group';
-    const sm = document.createElement('summary'); sm.textContent = `${g.icon} ${g.title}`;
+    const sm = document.createElement('summary');
+    const gi = document.createElement('span'); gi.className = 'ico'; gi.innerHTML = icon(g.icon);
+    const gt = document.createElement('span'); gt.textContent = g.title;
+    sm.append(gi, gt);
     const chips = document.createElement('div'); chips.className = 'chips';
     g.items.forEach(s => chips.append(tile(s, 'chip', false)));
     d.append(sm, chips);
@@ -121,6 +129,7 @@ function buildStatusUi() {
     });
   });
 }
+hydrateIcons();
 buildStatusUi();
 
 /* ---------- Aufruf ---------- */
@@ -132,8 +141,8 @@ $('ansageVol').addEventListener('change', () => safe($('statusMsg'), () => updat
 $('callBtn').addEventListener('click', () => {
   const a = ansage();
   safe($('statusMsg'), () => updateRoom({ ansage: a, call: { n: Date.now(), text: a.text } }));
-  $('callBtn').textContent = '✔ Aufruf gesendet';
-  setTimeout(() => { $('callBtn').textContent = '📢 Aufrufen (Signalton + Sprachausgabe)'; }, 2000);
+  $('callLbl').textContent = 'Aufruf gesendet';
+  setTimeout(() => { $('callLbl').textContent = 'Aufrufen (Signalton + Sprachansage)'; }, 2000);
 });
 $('callTestBtn').addEventListener('click', async () => { await unlock(); const a = ansage(); announce(a.text, a.lautstaerke); });
 
@@ -240,7 +249,8 @@ $('logoReset').addEventListener('click', () => safe($('logoMsg'), () => updateRo
 function renderAll() {
   const s = room.status || DEFAULT_STATUS;
   document.documentElement.style.setProperty('--c', colorOf(s.color));
-  $('curIcon').textContent = s.icon;
+  $('curIcon').innerHTML = icon(s.icon);
+  document.documentElement.style.setProperty('--ink-on', inkOf(s.color));
   $('curLabel').textContent = s.label;
   $('curNote').textContent = room.bemerkung ? '„' + room.bemerkung + '“' : '';
   document.querySelectorAll('.tile, .chip').forEach(b => b.classList.toggle('active', b.dataset.id === s.id));

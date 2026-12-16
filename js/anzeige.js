@@ -3,6 +3,7 @@ import { barcodeSvg } from './code128.js';
 import { qrSvg } from './qr.js';
 import { unlock, isUnlocked, announce } from './sound.js';
 import { COLORS, DEFAULT_STATUS, MAIN, SUB } from './status-data.js';
+import { icon, hydrateIcons } from './icons.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -43,17 +44,25 @@ function dayLabel(date) {
 /* ---------- Darstellung ---------- */
 function setText(id, text) { const el = $(id); el.textContent = text || ''; }
 
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+};
+
 function render() {
   const s = room.status || DEFAULT_STATUS;
-  const color = (COLORS[s.color] || COLORS.black).hex;
-  document.documentElement.style.setProperty('--c', color);
+  const col = COLORS[s.color] || COLORS.black;
+  const root = document.documentElement.style;
+  root.setProperty('--c', col.hex);
+  root.setProperty('--c-soft', rgba(col.hex, 0.2));
+  root.setProperty('--c-glow', rgba(col.hex, 0.4));
+  root.setProperty('--ink', col.ink || '#111');
   document.body.dataset.state = s.id || 'none';
-  setText('statusIcon', s.icon);
+  $('statusIcon').innerHTML = icon(s.icon);
   setText('statusLabel', s.label);
 
-  const note = $('bemerkung');
-  note.hidden = !room.bemerkung;
-  note.textContent = room.bemerkung || '';
+  $('bemerkung').hidden = !room.bemerkung;
+  setText('noteText', room.bemerkung);
 
   const t = pickTermin(room.termine);
   $('gespraech').hidden = !t;
@@ -67,8 +76,11 @@ function render() {
   const info = room.info || {};
   setText('raumnummer', info.raumnummer || '–');
   setText('name', info.name);
-  setText('email', info.email ? '✉ ' + info.email : '');
-  setText('telefon', info.telefon ? '☎ ' + info.telefon : '');
+  setText('email', info.email);
+  setText('telefon', info.telefon);
+  $('nameRow').hidden = !info.name;
+  $('mailRow').hidden = !info.email;
+  $('telRow').hidden = !info.telefon;
 
   $('logo').src = room.logo || 'assets/logo.png';
 
@@ -119,6 +131,7 @@ async function requestWake() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') requestWake(); });
 
 /* ---------- Start ---------- */
+hydrateIcons();
 tickClock();
 setInterval(() => { tickClock(); render(); }, 15000);
 setInterval(tickClock, 1000);
@@ -131,7 +144,7 @@ if (DEMO) {
   const st = all.find(x => x.id === pick) || MAIN[1];
   const p = n => String(n).padStart(2, '0');
   const at = d => ({ datum: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, zeit: `${p(d.getHours())}:${p(d.getMinutes())}` });
-  const s0 = at(new Date(Date.now() + 30 * 60000)), e0 = at(new Date(Date.now() + 90 * 60000));
+  const s0 = at(new Date(Date.now() + 5 * 60000)), e0 = at(new Date(Date.now() + 35 * 60000));
   onRoom({
     status: st,
     bemerkung: params.get('note') ?? 'Bin in 10 Minuten wieder da.',
