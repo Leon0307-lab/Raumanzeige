@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Raumanzeige – Interface</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/interface.css">
+</head>
+<body>
+  <div id="notConfigured" class="banner" hidden>
+    <strong>Firebase ist noch nicht eingerichtet.</strong> Trage deine Werte in <code>js/firebase-config.js</code> ein (siehe README).
+  </div>
+
+  <!-- Anmeldung -->
+  <main id="loginView" class="login" hidden>
+    <form id="loginForm" class="panel" autocomplete="on">
+      <img src="assets/logo.png" alt="Logo" class="login-logo">
+      <h1>Raumanzeige</h1>
+      <p class="muted">Anmeldung mit Vor- und Nachname und 6-stelliger PIN</p>
+      <label>Vorname <input id="vor" name="given-name" autocomplete="given-name" required></label>
+      <label>Nachname <input id="nach" name="family-name" autocomplete="family-name" required></label>
+      <label>PIN (6 Ziffern) <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" required></label>
+      <button class="btn primary" id="loginBtn" type="submit">Anmelden</button>
+      <button class="btn" id="registerBtn" type="button" hidden>Konto anlegen (Ersteinrichtung)</button>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Steuerung -->
+  <div id="appView" hidden>
+    <header class="appbar">
+      <div class="who"><img src="assets/logo.png" alt="" class="mini-logo"><span id="whoName">Angemeldet</span></div>
+      <div class="bar-actions">
+        <a class="btn small" href="anzeige.html" target="_blank" rel="noopener">Anzeige öffnen ↗</a>
+        <button class="btn small" id="logoutBtn" type="button">Abmelden</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel current" id="currentBox">
+        <div class="cur-icon" id="curIcon">ℹ️</div>
+        <div>
+          <div class="muted small-text">Aktueller Status</div>
+          <div class="cur-label" id="curLabel">–</div>
+          <div class="muted small-text" id="curNote"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <div class="main-grid" id="mainGrid"></div>
+        <p id="statusMsg" class="msg" role="alert"></p>
+        <div id="callBox" class="callbox" hidden>
+          <div class="call-title">Person aufrufen</div>
+          <label>Ansagetext <input id="ansageText" maxlength="120" value="Bitte kommen Sie herein."></label>
+          <label>Lautstärke <input id="ansageVol" type="range" min="0.2" max="1" step="0.05" value="0.8"></label>
+          <div class="row">
+            <button class="btn primary big" id="callBtn" type="button">📢 Aufrufen (Signalton + Sprachausgabe)</button>
+            <button class="btn" id="callTestBtn" type="button">Test hier</button>
+          </div>
+          <p class="muted small-text">Der Ton kommt auf dem Gerät der Anzeige. Dort muss einmal „Ton aktivieren“ getippt worden sein.</p>
+        </div>
+        <details class="more" id="moreBox">
+          <summary>Weitere Status</summary>
+          <input id="filter" type="search" placeholder="Status suchen …" aria-label="Status suchen">
+          <div id="subGroups"></div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>Bemerkung</h2>
+        <div class="row">
+          <input id="bemerkung" maxlength="140" placeholder="z. B. Bin um 14:00 Uhr wieder da" aria-label="Bemerkung">
+          <button class="btn primary" id="noteSave" type="button">Übernehmen</button>
+          <button class="btn" id="noteClear" type="button">Löschen</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Gespräche / Termine</h2>
+        <form id="terminForm" class="grid4">
+          <label>Datum <input id="tDatum" type="date" required></label>
+          <label>Von <input id="tVon" type="time" required></label>
+          <label>Bis <input id="tBis" type="time" required></label>
+          <label>Titel (optional) <input id="tTitel" maxlength="60" placeholder="z. B. Kundengespräch"></label>
+          <button class="btn primary" type="submit">Hinzufügen</button>
+        </form>
+        <p id="terminMsg" class="msg" role="alert"></p>
+        <ul id="terminList" class="list"></ul>
+        <button class="btn small" id="terminCleanup" type="button">Vergangene löschen</button>
+      </section>
+
+      <section class="panel">
+        <h2>Raum &amp; Kontakt</h2>
+        <form id="infoForm" class="grid2">
+          <label>Raumnummer <input id="iRaum" maxlength="20" placeholder="z. B. 2.14"></label>
+          <label>Name <input id="iName" maxlength="60" placeholder="Vor- und Nachname"></label>
+          <label>E-Mail <input id="iMail" type="email" maxlength="80"></label>
+          <label>Telefon <input id="iTel" type="tel" maxlength="30"></label>
+          <label>Barcode-Nummer (Raum-ID) <input id="iBar" maxlength="40" placeholder="z. B. 2466533208852"></label>
+          <label>Link zur Terminbuchung (QR-Code) <input id="iLink" type="url" maxlength="200" placeholder="https://…"></label>
+          <div class="full"><button class="btn primary" type="submit">Speichern</button> <span id="infoMsg" class="msg inline"></span></div>
+        </form>
+        <div class="previews">
+          <div><div class="muted small-text">Barcode vorab</div><div id="barPrev" class="prev bar"></div></div>
+          <div><div class="muted small-text">QR-Code vorab</div><div id="qrPrev" class="prev qr"></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Logo</h2>
+        <div class="row">
+          <div class="logo-prev"><img id="logoPrev" src="assets/logo.png" alt="Aktuelles Logo"></div>
+          <div class="col">
+            <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <button class="btn" id="logoReset" type="button">Standard-Logo wiederherstellen</button>
+            <span id="logoMsg" class="msg inline"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/interface.js"></script>
+</body>
+</html>

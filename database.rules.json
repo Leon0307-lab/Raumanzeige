@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "room": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'leon.avdija@raumanzeige.example'"
+    }
+  }
+}

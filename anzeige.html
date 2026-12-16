@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Raumanzeige</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/anzeige.css">
+</head>
+<body data-state="none">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <main class="stage">
+    <header class="top">
+      <div class="logo-card"><img id="logo" src="assets/logo.png" alt="Logo"></div>
+      <div class="clock">
+        <div id="time" class="time">--:--</div>
+        <div id="date" class="date"></div>
+      </div>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <div id="statusIcon" class="status-icon">ℹ️</div>
+      <h1 id="statusLabel" class="status-label">Kein Status</h1>
+      <p id="bemerkung" class="note" hidden></p>
+      <div id="gespraech" class="talk" hidden>
+        <span id="talkTag" class="talk-tag"></span>
+        <span id="talkTime" class="talk-time"></span>
+        <span id="talkTitle" class="talk-title"></span>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <div class="room">
+        <div class="room-head"><span class="room-lbl">Raum</span> <span id="raumnummer" class="room-no">–</span></div>
+        <div id="name" class="room-name"></div>
+        <div id="email" class="room-line"></div>
+        <div id="telefon" class="room-line"></div>
+      </div>
+      <div class="codes">
+        <div id="bookCard" class="card qr-card" hidden>
+          <div id="qr" class="qr"></div>
+          <div class="card-cap">Termin buchen</div>
+        </div>
+        <div id="barCard" class="card bar-card" hidden>
+          <div id="barcode" class="barcode"></div>
+          <div id="barNum" class="card-cap"></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="callBanner" class="call-banner" hidden>🚪 Bitte reinkommen</div>
+  <button id="soundBtn" class="sound-btn" type="button">🔊 Ton aktivieren (einmal tippen)</button>
+  <div id="conn" class="conn" hidden>Keine Verbindung – letzter Stand wird angezeigt</div>
+  <div id="demoTag" class="demo-tag" hidden>DEMO</div>
+
+  <script type="module" src="js/anzeige.js"></script>
+</body>
+</html>
