@@ -5,22 +5,30 @@ let voices = [];
 function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch { voices = []; } }
 try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch { /* kein TTS */ }
 
-// Muss einmal durch eine Berührung/Klick ausgelöst werden (Browser-Vorgabe, v. a. iPad/Safari)
-export function unlock() {
+// Muss durch eine Berührung/Klick ausgelöst werden (Browser-Vorgabe, v. a. iPad/Safari)
+export async function unlock() {
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
+    await ctx.resume();
+    // iOS: erst ein (stummer) Ton innerhalb der Berührung schaltet die Wiedergabe frei
+    const src = ctx.createBufferSource();
+    src.buffer = ctx.createBuffer(1, 1, 22050);
+    src.connect(ctx.destination);
+    src.start(0);
+  } catch { /* ignorieren */ }
+  try {
     const u = new SpeechSynthesisUtterance(' ');
     u.volume = 0;
     speechSynthesis.speak(u);
-  } catch { /* ignorieren */ }
-  return !!ctx && ctx.state !== 'closed';
+  } catch { /* kein TTS */ }
+  return isUnlocked();
 }
 export const isUnlocked = () => !!ctx && ctx.state === 'running';
 
 // Professioneller Zwei-Ton-Gong (E5 -> C5), weicher Ausklang
 export function chime(volume = 0.8) {
   if (!ctx) return 0;
+  if (ctx.state !== 'running') ctx.resume();
   const t0 = ctx.currentTime + 0.05;
   const notes = [[659.25, 0], [523.25, 0.5]];
   notes.forEach(([f, dt]) => {

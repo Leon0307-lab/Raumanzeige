@@ -103,13 +103,14 @@ function onRoom(data) {
 
 /* ---------- Ton freischalten (Browser verlangt eine Berührung) ---------- */
 const soundBtn = $('soundBtn');
-function activateSound() {
-  unlock();
-  soundBtn.hidden = true;
+async function activateSound() {
+  await unlock();
+  soundBtn.hidden = isUnlocked(); // bleibt sichtbar, solange der Ton gesperrt ist
   requestWake();
 }
 soundBtn.addEventListener('click', activateSound);
-document.addEventListener('pointerdown', () => { if (!soundBtn.hidden) activateSound(); }, { once: false });
+// iOS zählt nur click/touchend als Freigabe (pointerdown/touchstart nicht)
+['click', 'touchend'].forEach(ev => document.addEventListener(ev, () => { if (!isUnlocked()) activateSound(); }, { passive: true }));
 
 let wake = null;
 async function requestWake() {

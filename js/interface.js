@@ -135,7 +135,7 @@ $('callBtn').addEventListener('click', () => {
   $('callBtn').textContent = '✔ Aufruf gesendet';
   setTimeout(() => { $('callBtn').textContent = '📢 Aufrufen (Signalton + Sprachausgabe)'; }, 2000);
 });
-$('callTestBtn').addEventListener('click', () => { unlock(); const a = ansage(); announce(a.text, a.lautstaerke); });
+$('callTestBtn').addEventListener('click', async () => { await unlock(); const a = ansage(); announce(a.text, a.lautstaerke); });
 
 /* ---------- Bemerkung ---------- */
 $('noteSave').addEventListener('click', () => safe($('statusMsg'), () => updateRoom({ bemerkung: $('bemerkung').value.trim() || null })));
