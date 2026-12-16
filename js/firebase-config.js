@@ -1,12 +1,13 @@
-// >>> HIER DIE WERTE AUS DER FIREBASE-KONSOLE EINTRAGEN <<<
-// Projekteinstellungen > Allgemein > Meine Apps > Web-App > SDK-Konfiguration
+// Firebase-Konfiguration des Projekts "raumanzeige".
 // (Diese Werte sind bei Firebase-Web-Apps öffentlich; geschützt wird über database.rules.json.)
 export const firebaseConfig = {
-  apiKey: 'DEIN_API_KEY',
-  authDomain: 'DEIN_PROJEKT.firebaseapp.com',
-  databaseURL: 'https://DEIN_PROJEKT-default-rtdb.europe-west1.firebasedatabase.app',
-  projectId: 'DEIN_PROJEKT',
-  appId: 'DEIN_APP_ID'
+  apiKey: 'AIzaSyCq2IgHgaFOQQzLHQCN76uqtTx8Oo7GPts',
+  authDomain: 'raumanzeige.firebaseapp.com',
+  databaseURL: 'https://raumanzeige-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'raumanzeige',
+  storageBucket: 'raumanzeige.firebasestorage.app',
+  messagingSenderId: '587720533153',
+  appId: '1:587720533153:web:1dd27726c6598be9fabce0'
 };
 
 // Interne Pseudo-Mail-Domain: aus "Vorname Nachname" wird vorname.nachname@raumanzeige.example
