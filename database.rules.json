@@ -2,7 +2,10 @@
   "rules": {
     "room": {
       ".read": true,
-      ".write": "auth != null && auth.token.email === 'leon.avdija@raumanzeige.example'"
+      ".write": "auth != null && auth.token.email === 'leon.avdija@raumanzeige.example'",
+      "system": {
+        ".write": "auth != null && (auth.token.email === 'leon.avdija@raumanzeige.example' || auth.token.email === 'agent@raumanzeige.example')"
+      }
     }
   }
 }

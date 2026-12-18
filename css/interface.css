@@ -124,3 +124,8 @@ input[type=file] { border-style: dashed; background: #fafafa; }
 .prev:empty::before { content: "–"; color: #a1a1aa; padding: .3rem .8rem; }
 .logo-prev { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem; width: 210px; }
 .logo-prev img { width: 100%; height: 100px; object-fit: contain; display: block; }
+
+.check { display: flex; align-items: center; gap: .6rem; min-height: 40px; font-weight: 600; font-size: .95rem; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: #000; flex: none; }
+select { appearance: auto; }
+.wetter-row { margin-top: 1rem; }

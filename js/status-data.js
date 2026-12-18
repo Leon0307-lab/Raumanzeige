@@ -1,10 +1,10 @@
 // Status-Definitionen: Farbe = Rahmenfarbe der Anzeige
 export const COLORS = {
-  green: { hex: '#00c853', ink: '#0b1f12', name: 'Grün' },
-  yellow: { hex: '#ffd600', ink: '#241c00', name: 'Gelb' },
-  orange: { hex: '#ff9100', ink: '#2a1500', name: 'Orange' },
-  red: { hex: '#ff1744', ink: '#ffffff', name: 'Rot' },
-  black: { hex: '#9e9e9e', ink: '#111111', name: 'Grau' } // "Schwarz" wäre auf dem dunklen Hintergrund unsichtbar
+  green: { hex: '#00c853', ink: '#0b1f12', text: '#1e8e3e', name: 'Grün' },
+  yellow: { hex: '#ffd600', ink: '#241c00', text: '#a67c00', name: 'Gelb' },
+  orange: { hex: '#ff9100', ink: '#2a1500', text: '#c25e00', name: 'Orange' },
+  red: { hex: '#ff1744', ink: '#ffffff', text: '#d0102f', name: 'Rot' },
+  black: { hex: '#9e9e9e', ink: '#111111', text: '#4b5563', name: 'Grau' } // "Schwarz" wäre auf dem dunklen Hintergrund unsichtbar
 };
 
 // Die 6 wichtigsten Status (groß im Interface)

@@ -4,6 +4,7 @@ import { barcodeSvg } from './code128.js';
 import { qrSvg } from './qr.js';
 import { unlock, announce } from './sound.js';
 import { icon, hydrateIcons } from './icons.js';
+import { geocode, DEFAULT_ORT } from './weather.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -245,6 +246,28 @@ $('logoFile').addEventListener('change', async e => {
 });
 $('logoReset').addEventListener('click', () => safe($('logoMsg'), () => updateRoom({ logo: null }), 'Standard-Logo aktiv.'));
 
+
+/* ---------- Darstellung & Widgets ---------- */
+$('sTheme').addEventListener('change', () => safe($('wOrtMsg'), () => updateRoom({ theme: $('sTheme').value }), 'Design geändert.'));
+[['sWetter', 'wetter'], ['sNetz', 'netzwerk'], ['sServer', 'server']].forEach(([id, key]) =>
+  $(id).addEventListener('change', () => safe($('wOrtMsg'), () => updateRoom({ ['anzeige/' + key]: $(id).checked }))));
+$('wOrtBtn').addEventListener('click', async () => {
+  const name = $('wOrtIn').value.trim(), m = $('wOrtMsg');
+  if (!name) return say(m, 'Bitte einen Ort eingeben.', 'err');
+  say(m, 'Suche …');
+  try {
+    const o = await geocode(name);
+    await updateRoom({ wetter: o });
+    say(m, `Ort gespeichert: ${o.ort}`, 'ok');
+  } catch (e) { say(m, e.message === 'Ort nicht gefunden' ? 'Ort nicht gefunden.' : errText(e), 'err'); }
+});
+function sysInfo() {
+  const sys = room.system, el = $('sysInfo');
+  if (!sys || !sys.ts) { el.textContent = 'Serverdaten: noch keine empfangen. Netzwerk und CPU-Temperatur kommen vom Hilfsprogramm im Ordner agent/ (siehe README).'; return; }
+  const min = Math.max(0, Math.round((Date.now() - sys.ts) / 60000));
+  el.textContent = `Serverdaten${sys.host ? ' von ' + sys.host : ''}: zuletzt vor ${min} Min.${min >= 5 ? ' (zu alt, wird auf der Anzeige ausgeblendet)' : ''}`;
+}
+
 /* ---------- Anzeige der Daten ---------- */
 function renderAll() {
   const s = room.status || DEFAULT_STATUS;
@@ -264,6 +287,11 @@ function renderAll() {
   if (a.text) fill($('ansageText'), a.text);
   if (a.lautstaerke != null && document.activeElement !== $('ansageVol')) $('ansageVol').value = a.lautstaerke;
   $('logoPrev').src = room.logo || 'assets/logo.png';
+  if (document.activeElement !== $('sTheme')) $('sTheme').value = room.theme === 'dunkel' ? 'dunkel' : 'hell';
+  const an = room.anzeige || {};
+  $('sWetter').checked = an.wetter !== false; $('sNetz').checked = an.netzwerk !== false; $('sServer').checked = an.server !== false;
+  fill($('wOrtIn'), (room.wetter && room.wetter.ort) || DEFAULT_ORT.ort);
+  sysInfo();
   previews();
   renderTermine();
 }

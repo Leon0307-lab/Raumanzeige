@@ -1,0 +1,16 @@
+# Autostart unter Linux (systemd):
+#   sudo cp raumanzeige-agent.service /etc/systemd/system/
+#   Pfade unten anpassen, dann:  sudo systemctl enable --now raumanzeige-agent
+[Unit]
+Description=Raumanzeige Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/raumanzeige/agent/raumanzeige_agent.py
+Restart=always
+RestartSec=15
+User=nobody
+
+[Install]
+WantedBy=multi-user.target

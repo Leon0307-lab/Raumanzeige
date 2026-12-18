@@ -6,46 +6,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0b2a55">
   <meta name="robots" content="noindex">
   <title>Raumanzeige</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="css/anzeige.css">
+  <link rel="stylesheet" href="css/anzeige.css?v=3">
 </head>
-<body data-state="none">
+<body data-state="none" data-theme="hell">
   <div class="bg" aria-hidden="true"></div>
   <div class="frame" aria-hidden="true"></div>
 
   <main class="stage">
-    <header class="top">
+    <!-- Seitenleiste: Kontakt, QR-Code, Barcode -->
+    <aside class="side">
       <div class="logo-card"><img id="logo" src="assets/logo.png" alt="Logo"></div>
-      <div class="clock">
-        <div id="time" class="time">--:--</div>
-        <div id="date" class="date"></div>
-      </div>
-    </header>
-
-    <section class="hero" aria-live="polite">
-      <div class="badge"><span id="statusIcon" class="badge-icon" data-icon="info"></span></div>
-      <div class="eyebrow">Aktueller Status</div>
-      <h1 id="statusLabel" class="status-label">Kein Status</h1>
-      <div id="bemerkung" class="glass note" hidden>
-        <span class="ico" data-icon="message"></span><span id="noteText"></span>
-      </div>
-      <div id="gespraech" class="glass talk" hidden>
-        <span class="ico" data-icon="calendar"></span>
-        <span id="talkTag" class="talk-tag"></span>
-        <span id="talkTime" class="talk-time"></span>
-        <span id="talkTitle" class="talk-title"></span>
-      </div>
-    </section>
-
-    <footer class="bottom">
-      <div class="glass room">
-        <div class="room-head"><span class="eyebrow">Raum</span><span id="raumnummer" class="room-no">–</span></div>
-        <div id="nameRow" class="room-line strong"><span class="ico" data-icon="user"></span><span id="name"></span></div>
-        <div id="mailRow" class="room-line"><span class="ico" data-icon="mail"></span><span id="email"></span></div>
-        <div id="telRow" class="room-line"><span class="ico" data-icon="phone"></span><span id="telefon"></span></div>
+      <div class="side-body">
+        <div id="nameRow" class="person"><span id="name"></span></div>
+        <div id="mailRow" class="contact"><span class="ico" data-icon="mail"></span><span id="email"></span></div>
+        <div id="telRow" class="contact"><span class="ico" data-icon="phone"></span><span id="telefon"></span></div>
       </div>
       <div class="codes">
         <div id="bookCard" class="card qr-card" hidden>
@@ -57,7 +35,62 @@
           <div class="card-cap"><span class="ico" data-icon="door"></span><span id="barNum"></span></div>
         </div>
       </div>
-    </footer>
+    </aside>
+
+    <section class="main">
+      <header class="bar">
+        <div id="roomTitle" class="room-title">Raumanzeige</div>
+        <div class="when"><span id="date" class="date"></span><span class="sep"></span><span id="time" class="time">--:--</span></div>
+      </header>
+
+      <div class="center" aria-live="polite">
+        <div class="hero">
+          <div class="badge"><span id="statusIcon" class="badge-icon" data-icon="info"></span></div>
+          <div class="hero-rule"></div>
+          <div class="hero-text">
+            <h1 id="statusLabel" class="status-label">Kein Status</h1>
+            <div id="gespraech" class="talk" hidden>
+              <div id="talkMain" class="talk-main"></div>
+              <div id="talkTitle" class="talk-title"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bemerkung" class="panel hint" hidden>
+          <span class="hint-ico" data-icon="info"></span>
+          <span class="hint-rule"></span>
+          <div><div class="hint-title">Hinweis:</div><div id="noteText" class="hint-text"></div></div>
+        </div>
+      </div>
+
+      <div id="widgets" class="widgets" hidden>
+        <!-- Wetter -->
+        <div id="wWeather" class="panel widget weather" hidden>
+          <div class="w-head"><span class="ico" data-icon="cloud-sun"></span><span>Wetter</span><span id="wOrt" class="w-sub"></span></div>
+          <div class="weather-body">
+            <span id="wIcon" class="w-icon"></span>
+            <div class="w-main"><div id="wTemp" class="w-temp">–</div><div id="wText" class="w-text"></div></div>
+          </div>
+          <div id="wFore" class="w-fore"></div>
+        </div>
+        <!-- Netzwerk -->
+        <div id="wNet" class="panel widget" hidden>
+          <div class="w-head"><span class="ico" data-icon="network"></span><span>Netzwerk</span></div>
+          <div class="kv" id="kvInternet"><span class="ico" data-icon="globe"></span><span class="k">Internet</span><span class="v"><i class="dot"></i><span id="vInternet"></span></span></div>
+          <div class="kv" id="kvConn"><span class="ico" data-icon="ethernet" id="connIcon"></span><span class="k">Verbindung</span><span class="v" id="vConn"></span></div>
+          <div class="kv" id="kvIp"><span class="ico" data-icon="network"></span><span class="k">IP</span><span class="v" id="vIp"></span></div>
+          <div class="kv" id="kvVpn"><span class="ico" data-icon="shield-off" id="vpnIcon"></span><span class="k">VPN</span><span class="v" id="vVpn"></span></div>
+        </div>
+        <!-- Server -->
+        <div id="wSrv" class="panel widget" hidden>
+          <div class="w-head"><span class="ico" data-icon="server"></span><span>Server</span><span id="sHost" class="w-sub"></span></div>
+          <div class="kv" id="kvTemp"><span class="ico" data-icon="thermometer"></span><span class="k">CPU-Temp.</span><span class="v" id="vTemp"></span></div>
+          <div class="kv" id="kvLoad"><span class="ico" data-icon="gauge"></span><span class="k">Auslastung</span><span class="v" id="vLoad"></span></div>
+          <div class="kv" id="kvRam"><span class="ico" data-icon="cpu"></span><span class="k">RAM</span><span class="v" id="vRam"></span></div>
+          <div class="kv" id="kvDisk"><span class="ico" data-icon="hard-drive"></span><span class="k">Festplatte</span><span class="v" id="vDisk"></span></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="callBanner" class="call-banner" hidden>
@@ -68,6 +101,6 @@
   <div id="conn" class="conn" hidden>Keine Verbindung – letzter Stand wird angezeigt</div>
   <div id="demoTag" class="demo-tag" hidden>DEMO</div>
 
-  <script type="module" src="js/anzeige.js"></script>
+  <script type="module" src="js/anzeige.js?v=3"></script>
 </body>
 </html>

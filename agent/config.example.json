@@ -1,0 +1,8 @@
+{
+  "apiKey": "AIzaSyCq2IgHgaFOQQzLHQCN76uqtTx8Oo7GPts",
+  "databaseURL": "https://raumanzeige-default-rtdb.europe-west1.firebasedatabase.app",
+  "email": "agent@raumanzeige.example",
+  "password": "HIER-EIN-LANGES-ZUFAELLIGES-PASSWORT",
+  "interval_s": 30,
+  "send_public_ip": false
+}

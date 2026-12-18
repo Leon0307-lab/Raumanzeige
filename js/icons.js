@@ -87,6 +87,20 @@ const D = {
   'refresh-cw': '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
   'logout': '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 8 4 4-4 4M20 12H9"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'cloud': '<path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2a4.7 4.7 0 0 0-.1 9.3z"/>',
+  'cloud-sun': '<circle cx="8" cy="8" r="2.8"/><path d="M8 2.5v1.2M2.5 8h1.2M4 4l.9.9M12 4l-.9.9"/><path d="M9.5 19.5h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8.7 13.2a3.2 3.2 0 0 0 .8 6.3z"/>',
+  'cloud-rain': '<path d="M7 15h10.5a3.7 3.7 0 0 0 .5-7.4A5.5 5.5 0 0 0 7.4 8.3 3.4 3.4 0 0 0 7 15z"/><path d="M8.5 18v2M12 17.5v3M15.5 18v2"/>',
+  'cloud-snow': '<path d="M7 15h10.5a3.7 3.7 0 0 0 .5-7.4A5.5 5.5 0 0 0 7.4 8.3 3.4 3.4 0 0 0 7 15z"/><path d="M8.5 18.5h.01M12 17.5h.01M15.5 18.5h.01M10 21h.01M14 21h.01" stroke-width="2.6"/>',
+  'cloud-lightning': '<path d="M7 14h10.5a3.7 3.7 0 0 0 .5-7.4A5.5 5.5 0 0 0 7.4 7.3 3.4 3.4 0 0 0 7 14z"/><path d="m12.5 12-2 3.5h3l-2 3.5"/>',
+  'cloud-fog': '<path d="M7 13h10.5a3.7 3.7 0 0 0 .5-7.4A5.5 5.5 0 0 0 7.4 6.3 3.4 3.4 0 0 0 7 13z"/><path d="M5 16.5h14M7 20h10"/>',
+  'shield-check': '<path d="M12 3 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+  'shield-off': '<path d="M12 3 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="m4 4 16 16"/>',
+  'server': '<rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/>',
+  'ethernet': '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M8 16v3M16 16v3M8 5v4M12 5v4M16 5v4M6.5 21h11"/>',
+  'gauge': '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><circle cx="12" cy="17" r="1" fill="currentColor"/>',
+  'hard-drive': '<rect x="3.5" y="13" width="17" height="6" rx="1.5"/><path d="M5.5 13 7 5.5h10l1.5 7.5M7 16h.01"/>',
+  'network': '<rect x="9" y="3.5" width="6" height="5" rx="1"/><rect x="3" y="15.5" width="6" height="5" rx="1"/><rect x="15" y="15.5" width="6" height="5" rx="1"/><path d="M12 8.5V12M6 15.5V12h12v3.5"/>',
+  'x': '<path d="m6 6 12 12M18 6 6 18"/>',
   'quote': '<path d="M5 6h6v6H8a3 3 0 0 1-3 3zM13 6h6v6h-3a3 3 0 0 1-3 3z"/>'
 };
 

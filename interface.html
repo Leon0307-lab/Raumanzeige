@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Raumanzeige – Interface</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="css/interface.css">
+  <link rel="stylesheet" href="css/interface.css?v=3">
 </head>
 <body>
   <div id="notConfigured" class="banner" hidden>
@@ -115,6 +115,27 @@
       </section>
 
       <section class="card">
+        <h2><span class="ico" data-icon="sliders"></span>Darstellung &amp; Widgets</h2>
+        <div class="grid2">
+          <label>Design der Anzeige
+            <select id="sTheme"><option value="hell">Hell (blau/weiß)</option><option value="dunkel">Dunkel</option></select>
+          </label>
+          <div>
+            <div class="eyebrow">Auf der Anzeige zeigen</div>
+            <label class="check"><input type="checkbox" id="sWetter" checked> Wetter &amp; Außentemperatur</label>
+            <label class="check"><input type="checkbox" id="sNetz" checked> Netzwerkstatus</label>
+            <label class="check"><input type="checkbox" id="sServer" checked> Server (CPU-Temperatur …)</label>
+          </div>
+        </div>
+        <div class="row wetter-row">
+          <input id="wOrtIn" maxlength="60" placeholder="Ort für das Wetter, z. B. Oerlinghausen" aria-label="Wetter-Ort">
+          <button class="btn" id="wOrtBtn" type="button"><span class="ico" data-icon="search"></span>Ort speichern</button>
+        </div>
+        <p id="wOrtMsg" class="msg" role="alert"></p>
+        <p id="sysInfo" class="muted small-text"></p>
+      </section>
+
+      <section class="card">
         <h2><span class="ico" data-icon="image"></span>Logo</h2>
         <div class="row top">
           <div class="logo-prev"><img id="logoPrev" src="assets/logo.png" alt="Aktuelles Logo"></div>
@@ -128,6 +149,6 @@
     </main>
   </div>
 
-  <script type="module" src="js/interface.js"></script>
+  <script type="module" src="js/interface.js?v=3"></script>
 </body>
 </html>
